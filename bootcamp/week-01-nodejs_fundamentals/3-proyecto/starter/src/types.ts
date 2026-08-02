@@ -4,15 +4,17 @@
 // Renombra 'Item' al recurso de tu dominio asignado.
 // Ejemplo: Book, Medicine, Member, Dish, Room...
 
+
 // TODO: Renombrar 'Item' al recurso de tu dominio asignado
-export interface Item {
+export interface Service {
   id: string;
   name: string;
-  category: string;
+  serviceType: string;
   price: number;
-  stock: number;
-  active: boolean;
+  duration: number;
+  available: boolean;
 }
+
 
 // TODO: Agregar campos específicos de tu dominio
 // Ejemplo para Biblioteca:
@@ -25,21 +27,48 @@ export interface Item {
 //   available: boolean;
 // }
 
+export interface Client {
+  id: string;
+  name: string;
+  phone: string;
+  address: string;
+  email: string;
+}
+
+export interface Worker {
+  id: string;
+  name: string;
+  specialty: string;
+  experience: number;
+  available: boolean;
+}
+
+export interface Schedule {
+  id: string;
+  clientId: string;
+  workerId: string;
+  serviceId: string;
+  date: string;
+  status: 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
+}
+
+
 // Resumen que el procesador debe calcular
-export interface ItemSummary {
+export interface ServiceSummary {
   total: number;
   active: number;
   inactive: number;
   averagePrice: number;
-  mostExpensive: Item;
-  cheapest: Item;
+  mostExpensive: Service;
+  cheapest: Service;
   categories: string[];
 }
+
 
 // Reporte final que se escribirá en output/report.json
 export interface Report {
   generatedAt: string;
   appliedFilter: string | null;
-  summary: ItemSummary;
-  items: Item[];
+  summary: ServiceSummary;
+  items: Service[];
 }

@@ -4,7 +4,7 @@
 
 import { readFile } from 'fs/promises';
 import { join } from 'path';
-import type { Item } from './types.js';
+import type { Service } from './types.js';
 
 // TODO: Implementar la función readItems
 // Debe:
@@ -14,16 +14,30 @@ import type { Item } from './types.js';
 // 4. Si ocurre un error, lanzar un Error descriptivo con el mensaje original
 //
 // Firma esperada:
-// export async function readItems(): Promise<Item[]>
+// export async function readItems(): Promise<Service[]>
 //
 // Ejemplo de estructura:
-// export async function readItems(): Promise<Item[]> {
-//   const filePath = join(import.meta.dirname, '..', 'data', 'items.json');
+// export async function readItems(): Promise<Service[]> {
+//   const filePath = join(import.meta.dirname, '..', 'data', 'services.json');
 //   try {
 //     const raw = await readFile(filePath, 'utf-8');
-//     return JSON.parse(raw) as Item[];
+//     return JSON.parse(raw) as Service[];
 //   } catch (err) {
 //     // Lanza un error descriptivo — el main() lo atrapará con try/catch
 //     throw new Error(`...`);
 //   }
 // }
+
+export async function readItems(): Promise<Service[]> {
+  const filePath = join(import.meta.dirname, '..', 'data', 'services.json');
+
+  try {
+    const raw = await readFile(filePath, 'utf-8');
+
+    return JSON.parse(raw) as Service[];
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+
+    throw new Error(`No fue posible leer el archivo services.json: ${message}`);
+  }
+}

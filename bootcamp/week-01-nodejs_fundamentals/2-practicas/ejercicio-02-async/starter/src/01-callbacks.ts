@@ -10,23 +10,23 @@ import { join } from 'path';
 import type { User } from './types.js';
 
 // Descomenta las siguientes líneas:
-// export function loadUsersWithCallback(
-//   callback: (error: Error | null, users?: User[]) => void
-// ): void {
-//   const filePath = join(import.meta.dirname, '..', 'data', 'users.json');
-//
-//   // readFile de 'fs' (no 'fs/promises') usa el patrón callback
-//   readFile(filePath, 'utf-8', (err, data) => {
-//     if (err) {
-//       // Error-first: pasamos el error como primer argumento
-//       callback(new Error(`Could not read file: ${err.message}`));
-//       return; // importante: salir para no ejecutar el código de abajo
-//     }
-//     try {
-//       const users = JSON.parse(data) as User[];
-//       callback(null, users); // null = sin error, users = resultado
-//     } catch {
-//       callback(new Error('Invalid JSON format in users.json'));
-//     }
-//   });
-// }
+ export function loadUsersWithCallback(
+   callback: (error: Error | null, users?: User[]) => void
+ ): void {
+   const filePath = join(import.meta.dirname, '..', 'data', 'users.json');
+
+   // readFile de 'fs' (no 'fs/promises') usa el patrón callback
+   readFile(filePath, 'utf-8', (err, data) => {
+     if (err) {
+       // Error-first: pasamos el error como primer argumento
+       callback(new Error(`Could not read file: ${err.message}`));
+       return; // importante: salir para no ejecutar el código de abajo
+     }
+     try {
+       const users = JSON.parse(data) as User[];
+       callback(null, users); // null = sin error, users = resultado
+     } catch {
+       callback(new Error('Invalid JSON format in users.json'));
+     }
+   });
+ }

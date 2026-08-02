@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-08-02T17:23:30.459Z",
+  "appliedFilter": null,
+  "summary": {
+    "total": 12,
+    "active": 10,
+    "inactive": 2,
+    "averagePrice": 366.67,
+    "mostExpensive": {
+      "id": "s003",
+      "name": "Diseño de Jardines",
+      "serviceType": "Diseño",
+      "price": 850,
+      "duration": 8,
+      "available": true
+    },
+    "cheapest": {
+      "id": "s009",
+      "name": "Limpieza de Jardines",
+      "serviceType": "Mantenimiento",
+      "price": 120,
+      "duration": 2,
+      "available": true
+    },
+    "categories": [
+      "Poda",
+      "Mantenimiento",
+      "Diseño",
+      "Riego",
+      "Fertilización",
+      "Protección",
+      "Plantación"
+    ]
+  },
+  "items": [
+    {
+      "id": "s001",
+      "name": "Poda de Árboles",
+      "serviceType": "Poda",
+      "price": 250,
+      "duration": 4,
+      "available": true
+    },
+    {
+      "id": "s002",
+      "name": "Mantenimiento de Jardín",
+      "serviceType": "Mantenimiento",
+      "price": 180,
+      "duration": 3,
+      "available": true
+    },
+    {
+      "id": "s003",
+      "name": "Diseño de Jardines",
+      "serviceType": "Diseño",
+      "price": 850,
+      "duration": 8,
+      "available": true
+    },
+    {
+      "id": "s004",
+      "name": "Instalación de Sistema de Riego",
+      "serviceType": "Riego",
+      "price": 620,
+      "duration": 6,
+      "available": true
+    },
+    {
+      "id": "s005",
+      "name": "Fertilización de Áreas Verdes",
+      "serviceType": "Fertilización",
+      "price": 140,
+      "duration": 2,
+      "available": true
+    },
+    {
+      "id": "s006",
+      "name": "Control de Plagas",
+      "serviceType": "Protección",
+      "price": 210,
+      "duration": 3,
+      "available": true
+    },
+    {
+      "id": "s007",
+      "name": "Siembra de Césped",
+      "serviceType": "Plantación",
+      "price": 480,
+      "duration": 5,
+      "available": false
+    },
+    {
+      "id": "s008",
+      "name": "Plantación de Árboles",
+      "serviceType": "Plantación",
+      "price": 390,
+      "duration": 5,
+      "available": true
+    },
+    {
+      "id": "s009",
+      "name": "Limpieza de Jardines",
+      "serviceType": "Mantenimiento",
+      "price": 120,
+      "duration": 2,
+      "available": true
+    },
+    {
+      "id": "s010",
+      "name": "Decoración con Plantas Ornamentales",
+      "serviceType": "Diseño",
+      "price": 560,
+      "duration": 6,
+      "available": true
+    },
+    {
+      "id": "s011",
+      "name": "Poda de Arbustos",
+      "serviceType": "Poda",
+      "price": 170,
+      "duration": 3,
+      "available": true
+    },
+    {
+      "id": "s012",
+      "name": "Recuperación de Zonas Verdes",
+      "serviceType": "Mantenimiento",
+      "price": 430,
+      "duration": 7,
+      "available": false
+    }
+  ]
+}

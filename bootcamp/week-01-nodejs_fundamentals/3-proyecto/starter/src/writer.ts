@@ -18,3 +18,22 @@ import type { Report } from './types.js';
 // export async function writeReport(report: Report): Promise<void>
 //
 // Nota: mkdir con { recursive: true } no lanza error si el directorio ya existe
+
+export async function writeReport(report: Report): Promise<void> {
+  const outputDirectory = join(import.meta.dirname, '..', 'output');
+  const reportPath = join(outputDirectory, 'report.json');
+
+  try {
+    await mkdir(outputDirectory, { recursive: true });
+
+    const reportContent = JSON.stringify(report, null, 2);
+
+    await writeFile(reportPath, reportContent, 'utf-8');
+
+    console.log(`Reporte generado correctamente en: ${reportPath}`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+
+    throw new Error(`No fue posible generar el reporte: ${message}`);
+  }
+}
