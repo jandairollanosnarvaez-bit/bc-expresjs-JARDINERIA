@@ -1,4 +1,4 @@
-// src/controllers/items.controller.ts — Capa HTTP
+//  — Capa HTTP
 // ============================================================
 // TODO: Implementar los handlers del controlador
 //

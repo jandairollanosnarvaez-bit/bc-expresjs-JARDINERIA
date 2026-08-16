@@ -255,7 +255,7 @@ router.get("/items", async (req, res) => {
 
 A diferencia de los ejercicios, el proyecto SÍ usa TODOs para que el estudiante implemente desde cero. **Las instrucciones del proyecto deben ser genéricas y adaptables a cualquier dominio.**
 
-**starter/src/controllers/items.controller.ts:**
+**starter/:**
 
 ```ts
 // ============================================

@@ -1,27 +1,25 @@
 // ============================================
-// TYPES — Adapta estos tipos a tu dominio
+// TYPES — Dominio: Empresa de Jardinería
+// Recurso: Service (servicio de jardinería)
 // ============================================
-// NOTA: Renombra "Item" por el recurso de tu dominio.
-// Ejemplos: Book, Medicine, Member, Dish, Patient, Movie...
-//
-// Agrega o quita campos según las características de tu dominio.
 
-// TODO: Renombra Item y ajusta los campos a tu dominio asignado
-export interface Item {
+export interface Service {
   id: number;
-  name: string;        // Renombra o elimina según tu dominio
-  description: string; // Ej: price, dosage, plan, genre...
-  active: boolean;     // Ej: available, inStock, published...
+  name: string;          // Ej: "Corte de césped", "Poda de árboles"
+  description: string;   // Detalle del servicio
+  price: number;         // Precio en la moneda local
+  durationMinutes: number; // Duración estimada del servicio
+  active: boolean;       // Si el servicio está disponible actualmente
   createdAt: string;
 }
 
 // DTO para crear — sin campos auto-generados
-export type CreateItemDto = Omit<Item, 'id' | 'createdAt'>;
+export type CreateServiceDto = Omit<Service, 'id' | 'createdAt'>;
 
 // DTO para actualizar — todos los campos opcionales
-export type UpdateItemDto = Partial<CreateItemDto>;
+export type UpdateServiceDto = Partial<CreateServiceDto>;
 
-// Contratos de respuesta (no cambiar nombres — son genéricos)
+// Contratos de respuesta (genéricos, no cambiar nombres)
 export interface SingleResponse<T> {
   data: T;
 }

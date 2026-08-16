@@ -1,4 +1,4 @@
-// src/routes/items.routes.ts
+// 
 import { Router } from 'express';
 import {
   getAll,

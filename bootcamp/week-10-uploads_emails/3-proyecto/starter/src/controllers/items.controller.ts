@@ -1,4 +1,4 @@
-// src/controllers/items.controller.ts
+// 
 import { Request, Response, NextFunction } from 'express';
 import * as itemsService from '../services/items.service';
 import { createItemSchema, updateItemSchema } from '../validators/items.schema';

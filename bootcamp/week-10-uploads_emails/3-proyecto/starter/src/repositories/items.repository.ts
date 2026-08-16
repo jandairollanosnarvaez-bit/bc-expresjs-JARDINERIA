@@ -1,4 +1,4 @@
-// src/repositories/items.repository.ts
+// 
 import { Item, IItem } from '../models/item.model';
 
 export async function findAll(userId: string): Promise<IItem[]> {

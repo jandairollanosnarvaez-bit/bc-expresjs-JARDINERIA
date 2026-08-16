@@ -69,7 +69,7 @@ Agrega bloques `@openapi` en cada función de ruta:
 
 ### 4. Documentar controladores del recurso principal
 
-**Archivo**: `src/controllers/items.controller.ts`
+**Archivo**: ``
 
 _(Adapta "items" al nombre de tu recurso de dominio)_
 

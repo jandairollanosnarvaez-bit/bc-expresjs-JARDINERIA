@@ -1,4 +1,4 @@
-// src/services/items.service.ts — Lógica de negocio
+//  — Lógica de negocio
 // ============================================================
 // TODO: Implementar el servicio que delega al repositorio
 //

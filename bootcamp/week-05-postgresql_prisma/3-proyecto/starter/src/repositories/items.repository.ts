@@ -1,4 +1,4 @@
-// src/repositories/items.repository.ts — Acceso a datos con Prisma
+//  — Acceso a datos con Prisma
 // ============================================================
 // TODO: Implementar el repositorio CRUD para tu recurso principal
 //

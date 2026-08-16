@@ -76,7 +76,7 @@ res.json(items); // 200 OK por defecto
 });
 \`\`\`
 
-**Abre `starter/src/routes/items.routes.ts`** y descomenta la sección del Paso 1.
+**Abre `starter/`** y descomenta la sección del Paso 1.
 
 Verifica con Thunder Client o curl:
 \`\`\`bash

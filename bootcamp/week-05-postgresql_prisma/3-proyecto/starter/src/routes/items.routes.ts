@@ -1,4 +1,4 @@
-// src/routes/items.routes.ts — Definición de rutas del recurso
+//  — Definición de rutas del recurso
 // ============================================================
 // TODO: Definir las rutas CRUD para tu recurso
 //

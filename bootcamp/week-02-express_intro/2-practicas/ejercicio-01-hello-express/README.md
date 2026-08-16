@@ -58,7 +58,7 @@ Verifica: `curl http://localhost:3000/api/v1/items` debe devolver `[]`.
 
 ### Paso 3: Implementar GET y POST
 
-Abre `src/routes/items.routes.ts` y descomenta los bloques del **Paso 3a** (GET /items) y del **Paso 3b** (POST /items):
+Abre `` y descomenta los bloques del **Paso 3a** (GET /items) y del **Paso 3b** (POST /items):
 
 ```ts
 // Ejemplo de lo que encontrarás:

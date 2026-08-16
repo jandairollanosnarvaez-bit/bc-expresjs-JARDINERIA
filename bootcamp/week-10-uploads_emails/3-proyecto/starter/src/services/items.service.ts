@@ -1,4 +1,4 @@
-// src/services/items.service.ts
+// 
 import { IItem } from '../models/item.model';
 import * as itemsRepository from '../repositories/items.repository';
 import { uploadToCloudinary, deleteFromCloudinary } from './upload.service';

@@ -191,7 +191,7 @@ socket.on('connect_error', (error) => {
 // POST /api/v1/items  →  ItemsService.create()  →  NotificationsService.sendToUser()
 //   →  io.to('user:' + userId).emit('notification:new', data)
 
-// src/services/items.service.ts
+// 
 import { io } from '../server';
 
 export async function create(data: CreateItemInput, userId: string): Promise<IItem> {

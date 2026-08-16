@@ -2,7 +2,7 @@
 // APP — Configuración Express
 // ============================================
 import express from 'express';
-import { itemsRouter } from './routes/items.routes';
+import { servicesRouter } from './routes/services.routes';
 import { ErrorResponse } from './types';
 
 const app = express();
@@ -10,11 +10,10 @@ const app = express();
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', week: '03', project: 'api-arquitectura' });
+  res.json({ status: 'ok', week: '03', project: 'api-arquitectura-jardineria' });
 });
 
-// TODO: Cambia 'items' por la ruta de tu dominio (ej: 'books', 'medicines')
-app.use('/api/v1/items', itemsRouter);
+app.use('/api/v1/services', servicesRouter);
 
 // Error handler — no modificar
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
