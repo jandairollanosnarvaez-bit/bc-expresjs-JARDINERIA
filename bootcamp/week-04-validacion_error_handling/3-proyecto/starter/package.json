@@ -1,7 +1,7 @@
 {
-  "name": "week-04-proyecto",
+  "name": "proyecto-semana-04-jardineria",
   "version": "1.0.0",
-  "description": "Proyecto semana 04 — Validación, errores y logging",
+  "description": "Proyecto semana 04 — Validación, errores y logging (Empresa de Jardinería: Clientes, Trabajadores, Servicios y Agendamientos)",
   "main": "dist/server.js",
   "engines": {
     "node": ">=22.0.0"

@@ -1,12 +1,11 @@
 // ============================================
-// ROUTES — registrar los 5 endpoints del recurso
+// ROUTES — clients
 // ============================================
 import { Router } from 'express';
-import * as controller from '../controllers/items.controller';
+import * as controller from '../controllers/clients.controller';
 
 const router = Router();
 
-// TODO: registrar los 5 endpoints CRUD
 router.get('/', controller.getAll);
 router.get('/:id', controller.getById);
 router.post('/', controller.create);
