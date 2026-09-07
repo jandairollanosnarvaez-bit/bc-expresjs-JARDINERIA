@@ -1,17 +1,17 @@
 {
-  "name": "proyecto-week-05",
+  "name": "jardineria-week-05",
   "version": "1.0.0",
-  "description": "Proyecto semana 05 — API con PostgreSQL y Prisma ORM",
+  "description": "Proyecto semana 05 — API Empresa de Jardinería con PostgreSQL y Prisma ORM",
   "main": "dist/server.js",
   "engines": {
     "node": ">=22.0.0"
   },
   "packageManager": "pnpm@10.34.5",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "start": "node --env-file=.env dist/server.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

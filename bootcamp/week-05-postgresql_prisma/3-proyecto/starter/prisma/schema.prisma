@@ -1,5 +1,11 @@
 // Prisma Schema — Proyecto Semana 05
-// Adapta los modelos al dominio asignado por el instructor
+// Dominio: Empresa de Jardinería
+//
+// Recurso principal:   Service  (servicio de jardinería solicitado)
+// Recurso secundario:  Client   (cliente que solicita el servicio) — relación 1:N
+//
+// Nota: "workers" y "schedules" (los otros recursos del dominio) se
+// incorporarán en semanas posteriores cuando se trabajen relaciones N:M.
 
 generator client {
   provider = "prisma-client-js"
@@ -10,27 +16,47 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ============================================================
-// TODO: Define tus modelos según tu dominio asignado
-//
-// Lineamientos:
-//   - Recurso principal con mínimo 6 campos tipados
-//   - Al menos un campo @unique (para demostrar P2002)
-//   - Recurso secundario con relación 1:N
-//   - Timestamps: createdAt y updatedAt
-//
-// La PK SIEMPRE es UUID: id String @id @default(uuid()) @db.Uuid
-// Las FK que apuntan a ella también: authorId String @db.Uuid
-//
-// Ejemplos:
-//
-// Biblioteca:
-//   model Author { id String @id @default(uuid()) @db.Uuid; name String; ... }
-//   model Book   { id String @id @default(uuid()) @db.Uuid; isbn String @unique; authorId String @db.Uuid; ... }
-//
-// Farmacia:
-//   model Category   { id String @id ...; name String @unique; ... }
-//   model Medication { id String @id ...; sku String @unique; categoryId String? @db.Uuid; ... }
-//
-// Añade aquí tus modelos:
-// ============================================================
+enum ServiceType {
+  PODA
+  RIEGO
+  DISENO
+  MANTENIMIENTO
+  FUMIGACION
+  JARDINERIA_GENERAL
+}
+
+enum ServiceStatus {
+  PENDIENTE
+  EN_PROGRESO
+  COMPLETADO
+  CANCELADO
+}
+
+model Client {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String
+  email     String    @unique
+  phone     String?
+  address   String?
+  services  Service[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Service {
+  id              String        @id @default(uuid()) @db.Uuid
+  code            String        @unique // ej. "SRV-001" — demuestra P2002
+  name            String
+  description     String?
+  type            ServiceType
+  status          ServiceStatus @default(PENDIENTE)
+  price           Float
+  durationMinutes Int
+  scheduledDate   DateTime?
+
+  client   Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientId String? @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
