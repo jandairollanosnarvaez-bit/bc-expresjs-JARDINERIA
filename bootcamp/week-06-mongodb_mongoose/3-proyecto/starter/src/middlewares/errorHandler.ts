@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 import { AppError } from '../errors/AppError';
 
 export function errorHandler(
@@ -11,6 +12,18 @@ export function errorHandler(
     res.status(err.statusCode).json({ message: err.message });
     return;
   }
+
+  if (err instanceof ZodError) {
+    res.status(400).json({
+      message: 'Datos de entrada invalidos',
+      errors: err.issues.map((issue) => ({
+        path: issue.path.join('.'),
+        message: issue.message,
+      })),
+    });
+    return;
+  }
+
   console.error(err);
   res.status(500).json({ message: 'Internal server error' });
 }
