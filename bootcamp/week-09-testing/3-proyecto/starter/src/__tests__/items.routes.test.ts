@@ -7,78 +7,139 @@
 
 import request from 'supertest';
 import mongoose from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server';
 import { app } from '../app';
+import { UserModel } from '../models/user.model';
 
-// import { MongoMemoryServer } from 'mongodb-memory-server';
+let mongod: MongoMemoryServer;
 
-// ── Setup (copiar del ejercicio 02 y adaptar) ──
-//
-// let mongod: MongoMemoryServer;
-// let userToken: string;
-// let adminToken: string;
-//
-// beforeAll(async () => {
-//   mongod = await MongoMemoryServer.create();
-//   await mongoose.connect(mongod.getUri());
-//
-//   // Crear usuario normal
-//   await request(app)
-//     .post('/api/v1/auth/register')
-//     .send({ name: 'User', email: 'user@test.com', password: 'Password1!' });
-//   const userLogin = await request(app)
-//     .post('/api/v1/auth/login')
-//     .send({ email: 'user@test.com', password: 'Password1!' });
-//   userToken = userLogin.body.accessToken;
-// });
-//
-// afterEach(async () => {
-//   const collections = mongoose.connection.collections;
-//   for (const key in collections) {
-//     await collections[key].deleteMany({});
-//   }
-// });
-//
-// afterAll(async () => {
-//   await mongoose.disconnect();
-//   await mongod.stop();
-// });
+beforeAll(async () => {
+  mongod = await MongoMemoryServer.create();
+  await mongoose.connect(mongod.getUri());
+});
 
-// ── Tests (adaptar ruta base al dominio) ──
+afterEach(async () => {
+  for (const collection of Object.values(mongoose.connection.collections)) {
+    await collection.deleteMany({});
+  }
+});
+
+afterAll(async () => {
+  await mongoose.disconnect();
+  await mongod.stop();
+});
+
+async function createUser(email: string, name = 'Client') {
+  await request(app).post('/api/v1/auth/register').send({ name, email, password: 'Password1!' });
+  const response = await request(app).post('/api/v1/auth/login').send({ email, password: 'Password1!' });
+  return response.body.accessToken as string;
+}
+
+async function createService(token: string) {
+  return request(app)
+    .post('/api/v1/items')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ name: 'Mantenimiento de jardin', description: 'Visita semanal' });
+}
+
+async function createAdmin(email: string) {
+  const token = await createUser(email, 'Worker');
+  await UserModel.updateOne({ email }, { role: 'admin' });
+  const login = await request(app)
+    .post('/api/v1/auth/login')
+    .send({ email, password: 'Password1!' });
+  return { token, adminToken: login.body.accessToken as string };
+}
 
 describe('Items Routes — Integration Tests', () => {
-  // TODO: Adaptar la ruta base al dominio asignado
-  // '/api/v1/items' → '/api/v1/books' en Biblioteca
-  // '/api/v1/items' → '/api/v1/medicines' en Farmacia
-
   describe('GET /api/v1/items', () => {
-    // TODO: Testear listado público
-    // it('should return 200 and empty array initially', async () => { ... });
+    it('should return 200 with an empty array initially', async () => {
+      const response = await request(app).get('/api/v1/items');
+
+      expect(response.status).toBe(200);
+      expect(response.body).toMatchObject({ data: [], total: 0 });
+    });
   });
 
   describe('POST /api/v1/items', () => {
-    // TODO: Testear creación con auth
-    // it('should return 201 with valid data and token', async () => { ... });
-    // it('should return 401 without token', async () => { ... });
-    // it('should return 422 with invalid data', async () => { ... });
+    it('should return 201 with valid data and a token', async () => {
+      const token = await createUser('client@test.com');
+      const response = await createService(token);
+
+      expect(response.status).toBe(201);
+      expect(response.body.data).toMatchObject({ name: 'Mantenimiento de jardin' });
+    });
+
+    it('should return 422 with invalid data', async () => {
+      const token = await createUser('client@test.com');
+      const response = await request(app)
+        .post('/api/v1/items')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ name: 'X' });
+
+      expect(response.status).toBe(422);
+    });
+
+    it('should return 401 without a token', async () => {
+      const response = await request(app)
+        .post('/api/v1/items')
+        .send({ name: 'Mantenimiento de jardin' });
+
+      expect(response.status).toBe(401);
+    });
   });
 
   describe('GET /api/v1/items/:id', () => {
-    // TODO: Testear obtener por ID
-    // it('should return 200 with existing item', async () => { ... });
-    // it('should return 404 with non-existent ID', async () => { ... });
+    it('should return 200 with an existing service', async () => {
+      const token = await createUser('client@test.com');
+      const created = await createService(token);
+      const response = await request(app).get(`/api/v1/items/${created.body.data._id}`);
+
+      expect(response.status).toBe(200);
+      expect(response.body.data.name).toBe('Mantenimiento de jardin');
+    });
+
+    it('should return 404 with a non-existent ID', async () => {
+      const response = await request(app).get('/api/v1/items/507f1f77bcf86cd799439011');
+
+      expect(response.status).toBe(404);
+    });
   });
 
   describe('PUT /api/v1/items/:id', () => {
-    // TODO: Testear actualización
-    // it('should return 200 when owner updates', async () => { ... });
-    // it('should return 403 when non-owner tries to update', async () => { ... });
+    it('should return 200 when the owner updates a service', async () => {
+      const token = await createUser('client@test.com');
+      const created = await createService(token);
+      const response = await request(app)
+        .put(`/api/v1/items/${created.body.data._id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send({ description: 'Visita quincenal' });
+
+      expect(response.status).toBe(200);
+      expect(response.body.data.description).toBe('Visita quincenal');
+    });
   });
 
   describe('DELETE /api/v1/items/:id', () => {
-    // TODO: Testear eliminación
-    // it('should return 204 when owner deletes', async () => { ... });
-    // it('should return 403 when non-owner tries to delete', async () => { ... });
+    it('should return 204 when an admin deletes a service', async () => {
+      const { adminToken } = await createAdmin('worker@test.com');
+      const created = await createService(adminToken);
+      const response = await request(app)
+        .delete(`/api/v1/items/${created.body.data._id}`)
+        .set('Authorization', `Bearer ${adminToken}`);
+
+      expect(response.status).toBe(204);
+    });
+
+    it('should return 403 when a non-admin deletes a service', async () => {
+      const ownerToken = await createUser('owner@test.com');
+      const otherToken = await createUser('other@test.com');
+      const created = await createService(ownerToken);
+      const response = await request(app)
+        .delete(`/api/v1/items/${created.body.data._id}`)
+        .set('Authorization', `Bearer ${otherToken}`);
+
+      expect(response.status).toBe(403);
+    });
   });
 });
-
-export {};

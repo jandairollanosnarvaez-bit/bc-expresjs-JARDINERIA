@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { authenticate } from '../middlewares/auth.middleware.js';
+import { authenticate, authorize } from '../middlewares/auth.middleware.js';
 import {
   getAllHandler,
   getByIdHandler,
@@ -23,4 +23,4 @@ itemsRouter.get('/',     getAllHandler);
 itemsRouter.get('/:id',  getByIdHandler);
 itemsRouter.post('/',    authenticate, createHandler);
 itemsRouter.put('/:id',  authenticate, updateHandler);
-itemsRouter.delete('/:id', authenticate, deleteHandler);
+itemsRouter.delete('/:id', authenticate, authorize('admin'), deleteHandler);
